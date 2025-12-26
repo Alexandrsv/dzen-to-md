@@ -1,15 +1,112 @@
-# dzen-to-md
+# Dzen to Markdown
 
-To install dependencies:
+Парсер статей с каналов Яндекс Дзен в формат Markdown.
+
+## Возможности
+
+- 📥 Автоматический сбор всех статей с канала Дзен
+- 📜 Бесконечный скролл для загрузки полного списка статей
+- 📝 Конвертация HTML в чистый Markdown
+- 📚 Склейка всех статей в единый файл (прямой и обратный порядок)
+- 🖼️ Сохранение ссылок на изображения
+
+## Требования
+
+- [Bun](https://bun.sh/) >= 1.0
+- Chromium (устанавливается автоматически)
+
+## Установка
 
 ```bash
+git clone <repo-url>
+cd dzen-to-md
 bun install
 ```
 
-To run:
+> **Примечание:** При установке автоматически загружается Chromium для Playwright.
+
+## Использование
 
 ```bash
-bun run index.ts
+bun run start <URL канала Дзен>
 ```
 
-This project was created using `bun init` in bun v1.3.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+### Пример
+
+```bash
+bun run start https://dzen.ru/id/684ea66733562a4b41c6e5cd
+```
+
+## Вывод
+
+Результат сохраняется в папку `output/<channel_id>/`:
+
+```
+output/
+└── 684ea66733562a4b41c6e5cd/
+    ├── index.md                    # Оглавление со ссылками на статьи
+    ├── 001_Название_статьи.md      # Отдельные статьи
+    ├── 002_Название_статьи.md
+    ├── ...
+    ├── all_articles.md             # Все статьи в одном файле (прямой порядок)
+    └── all_articles_reversed.md    # Все статьи в одном файле (обратный порядок)
+```
+
+### Формат статьи
+
+```markdown
+# Название статьи
+
+> [Источник](https://dzen.ru/a/...)
+>
+> Дата: 1 месяц назад
+
+---
+
+Текст статьи в формате Markdown...
+```
+
+## Структура проекта
+
+```
+src/
+├── index.ts              # Точка входа, оркестрация
+├── types.ts              # TypeScript интерфейсы
+├── config.ts             # Конфигурация и CSS-селекторы
+├── browser.ts            # Управление браузером Playwright
+├── parser/
+│   ├── channel.ts        # Парсинг списка статей канала
+│   └── article.ts        # Парсинг содержимого статьи
+└── utils/
+    ├── helpers.ts        # Вспомогательные функции
+    ├── markdown.ts       # Конвертация HTML → Markdown
+    └── files.ts          # Работа с файлами
+```
+
+## Конфигурация
+
+Параметры парсера находятся в `src/config.ts`:
+
+| Параметр | Значение | Описание |
+|----------|----------|----------|
+| `selectorTimeout` | 30000 | Таймаут ожидания элементов (мс) |
+| `requestDelay` | 500 | Задержка между запросами (мс) |
+| `renderDelay` | 2000 | Ожидание рендеринга страницы (мс) |
+| `scrollDelay` | 1500 | Задержка при скролле (мс) |
+| `maxNoChangeAttempts` | 3 | Попыток без новых статей до остановки |
+
+## Скрипты
+
+| Команда | Описание |
+|---------|----------|
+| `bun run start <url>` | Запуск парсера |
+| `bun run ts:check` | Проверка типов TypeScript |
+| `bun run lint` | Проверка и исправление стиля кода |
+
+## Технологии
+
+- **[Bun](https://bun.sh/)** — JavaScript runtime
+- **[Playwright](https://playwright.dev/)** — браузерная автоматизация
+- **[Turndown](https://github.com/mixmark-io/turndown)** — конвертация HTML → Markdown
+- **[Biome](https://biomejs.dev/)** — линтер и форматтер
+
