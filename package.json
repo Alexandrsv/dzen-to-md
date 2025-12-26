@@ -1,0 +1,19 @@
+{
+  "name": "dzen-to-md",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun run src/index.ts --watch",
+    "lint": "biome src --write",
+    "lint:unsafe": "biome src --unsafe --write",
+    "ts:check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
